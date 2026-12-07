@@ -1,0 +1,13 @@
+# Apache Configuration for Next.js Static Export on Hostinger
+
+RewriteEngine On
+
+# If a directory or exact file doesn't exist, try appending .html
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.*)$ $1.html [L]
+
+# Serve custom 404 page
+ErrorDocument 404 /404.html
+
